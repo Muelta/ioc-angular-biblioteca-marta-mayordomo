@@ -50,7 +50,7 @@ export class FiltreLlibresComponent implements OnInit {
   readonly formulari = new FormGroup({
     text: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.minLength(3)],
+      validators: [Validators.minLength(3)],
       asyncValidators: [this.validarResultats]
     }),
     categoria: new FormControl('', {
@@ -83,15 +83,17 @@ export class FiltreLlibresComponent implements OnInit {
   }
 
   aplicarFiltre(): void {
-    if (this.formulari.invalid || this.formulari.pending) {
+    if (this.formulari.pending || this.campText.hasError('minlength') || this.campText.hasError('noResults') || this.campText.hasError('apiError')) {
       this.formulari.markAllAsTouched();
       return;
     }
-
+    
     const valors = this.formulari.getRawValue();
     const textNet = valors.text.trim();
 
-    this.desarAlHistorial(textNet);
+    if (textNet) {
+      this.desarAlHistorial(textNet);
+    }
 
     this.filtreAplicat.emit({
       text: textNet,

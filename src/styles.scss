@@ -1,1 +1,106 @@
-/* You can add global styles to this file, and also import other style files */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #24152f;
+  color: #f5eee5;
+  font-family: Arial, sans-serif;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+  padding: 2rem 3rem;
+}
+
+.capcalera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto 1.5rem;
+  padding: 2rem 2.5rem;
+  background: #3f5142;
+  color: #fffaf2;
+  border-radius: 18px;
+}
+
+.capcalera h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.6rem;
+  color: #fffaf2;
+}
+
+.menu-principal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.menu-principal a {
+  padding: 0.55rem 1rem;
+  border: 1px solid #80627c;
+  border-radius: 8px;
+  background: #39233f;
+  color: #f5eee5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.menu-principal a:hover,
+.menu-principal a.actiu {
+  background: #4a2948;
+  border-color: #d6c5f0;
+  color: #fffaf2;
+}
+
+.breadcrumb {
+  max-width: 1200px;
+  margin: 0 auto 1.5rem;
+  color: #c9b9c7;
+}
+
+.breadcrumb a {
+  color: #d6c5f0;
+  text-decoration: none;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+main h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #fffaf2;
+}
+
+button {
+  padding: 0.55rem 1rem;
+  border: 1px solid #80627c;
+  border-radius: 8px;
+  background: #667746;
+  color: #fffaf2;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #80627c;
+  border-radius: 8px;
+  background: #24152f;
+  color: #fffaf2;
+}

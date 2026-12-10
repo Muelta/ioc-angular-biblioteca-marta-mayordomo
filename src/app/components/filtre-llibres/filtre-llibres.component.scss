@@ -5,34 +5,32 @@
   gap: 12px;
   margin: 20px 0;
   padding: 16px;
-  background: #f7f5fb;
+  background: #39233f;
+  border: 1px solid #62445f;
   border-radius: 12px;
 
   label {
-    color: #29243d;
+    color: #fffaf2;
     font-weight: 600;
     font-size: 0.9rem;
   }
 
-  select {
+  select,
+  input {
     padding: 10px 14px;
-    border: 1px solid #dcd5eb;
+    border: 1px solid #80627c;
     border-radius: 8px;
-    background: #ffffff;
-    color: #514080;
+    background: #24152f;
+    color: #fffaf2;
     font-size: 0.9rem;
-    cursor: pointer;
-    outline: none;
-
-    &:focus {
-      border-color: #6551a3;
-    }
   }
+
   .error-message {
-    color: #b42318;
+    color: #ffb4ab;
     font-size: 0.9rem;
     font-weight: 700;
     margin-top: 6px;
+
     p {
       margin: 4px 0;
     }

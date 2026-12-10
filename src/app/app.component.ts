@@ -1,75 +1,42 @@
-import { Component, OnInit, effect, inject, signal } from '@angular/core';
-
+import { Routes } from '@angular/router';
 import { Book } from './models/book.model';
 import { BooksService } from './services/books.service';
 import { LlistaElementsComponent } from './components/llista-elements/llista-elements.component';
 import { FiltreLlibresComponent, FiltreLlibresValue } from './components/filtre-llibres/filtre-llibres.component';
+import { Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { BreadcrumbComponent } from './components/breadcrumb/breadcrumb.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
-    LlistaElementsComponent,
-    FiltreLlibresComponent
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    BreadcrumbComponent,
   ],
   styleUrl: '../app/components/app.component.scss',
-  templateUrl: '../app/components/app.component.html',
+  template: `
+    <header class="capcalera">
+      <h1>{{ appName }}</h1>
+      <nav class="menu-principal" aria-label="Navegació principal">
+        <a routerLink="/cataleg" routerLinkActive="actiu">Catàleg</a>
+        <a routerLink="/cerca" routerLinkActive="actiu">Cerca</a>
+        <a routerLink="/preferits" routerLinkActive="actiu">Preferits</a>
+        <a routerLink="/admin" routerLinkActive="actiu">Administració</a>
+        <a routerLink="/login" routerLinkActive="actiu">Accés</a>
+      </nav>
+    </header>
+
+    <app-breadcrumb />
+
+    <main>
+      <router-outlet />
+    </main>
+  `,
 })
-export class App implements OnInit {
-
-  private readonly booksService = inject(BooksService);
-
+export class App {
   protected readonly title = signal('ioc-angular-biblioteca-marta-mayordomo');
-
-  public appName = 'La Meva Biblioteca';
-
-  llibres: Book[] = [];
-
-  llibresFiltrats: Book[] = [];
-
-  llibreSeleccionat: Book | null = null;
-
-  categories: string[] = [];
-
-  private ultimFiltre: FiltreLlibresValue = { text: '', categoria: '' };
-
-  constructor() {
-    effect(() => {
-      const llibresApi = this.booksService.books();
-      this.llibres = llibresApi;
-      this.categories = [...new Set(llibresApi.map(llibre => llibre.categoria))];
-      this.filtrarLlibres(this.ultimFiltre);
-    });
-  }
-
-  ngOnInit(): void {
-    this.booksService.getBooks().subscribe({ error: () => {} });
-  }
-
-  aplicarFiltre(filtres: FiltreLlibresValue): void {
-    this.ultimFiltre = filtres;
-    this.filtrarLlibres(filtres);
-  }
-
-  seleccionarLlibre(llibre: Book): void {
-    this.llibreSeleccionat = llibre;
-  }
-  
-  private filtrarLlibres(filtres: FiltreLlibresValue): void {
-    const text = filtres.text.toLowerCase().trim();
-    const categoria = filtres.categoria;
-
-    this.llibresFiltrats = this.llibres.filter(llibre => {
-      const coincideixText =
-        !text ||
-        llibre.titol.toLowerCase().includes(text) ||
-        llibre.categoria.toLowerCase().includes(text) ||
-        llibre.descripcio.toLowerCase().includes(text);
-
-      const coincideixCategoria =
-        categoria === '' || llibre.categoria === categoria;
-
-      return coincideixText && coincideixCategoria;
-    });
-  }
+  public readonly appName = 'La Meva Biblioteca';
 }
